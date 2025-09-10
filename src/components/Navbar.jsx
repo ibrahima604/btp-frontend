@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { Bell, ShoppingCart, Search, Menu, X } from "lucide-react";
+import { useNavigate } from "react-router-dom"; // ✅ Importer useNavigate
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const panierCount = 3;
     const notificationCount = 2;
+    const navigate = useNavigate(); // ✅ initialiser navigate
+
     const toggleMenu = () => setIsOpen(!isOpen);
 
     // Fermer automatiquement le menu si on repasse en écran large
@@ -70,7 +73,11 @@ const Navbar = () => {
                             </span>
                         )}
                     </a>
-                    <button className="bg-orange-500 text-black px-6 py-3 rounded-lg hover:bg-orange-600 transition duration-300">
+                    {/* ✅ Redirection avec useNavigate */}
+                    <button
+                        onClick={() => navigate("/login")}
+                        className="bg-orange-500 text-black px-6 py-3 rounded-lg hover:bg-orange-600 transition duration-300"
+                    >
                         Se Connecter
                     </button>
                 </div>
@@ -101,7 +108,11 @@ const Navbar = () => {
                             </span>
                         )}
                     </a>
-                    <button className="w-full bg-orange-500 text-black px-4 py-2 rounded-lg hover:bg-orange-600 transition duration-300">
+                    {/* ✅ Mobile version du bouton */}
+                    <button
+                        onClick={() => navigate("/login")}
+                        className="w-full bg-orange-500 text-black px-4 py-2 rounded-lg hover:bg-orange-600 transition duration-300"
+                    >
                         Se Connecter
                     </button>
                 </div>
